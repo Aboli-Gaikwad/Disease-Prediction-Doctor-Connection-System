@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<body>
+
+<h2>Pay Doctor Fees</h2>
+
+<p>Doctor: {{doctor.name}}</p>
+
+<p>Fees: ₹{{doctor.fees}}</p>
+
+<button id="pay-btn">Pay Now</button>
+
+<script>
+
+var options = {
+
+"key": "rzp_test_SNpevkAepCLhBO",
+
+"amount": "{{payment.amount}}",
+
+"currency": "INR",
+
+"name": "Doctor Appointment",
+
+"description": "Consultation Fee",
+
+"order_id": "{{payment.id}}",
+
+"handler": function (response){
+
+alert("Payment Successful");
+
+window.location.href="/payment_success"
+
+}
+
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('pay-btn').onclick = function(e){
+
+rzp.open();
+
+e.preventDefault();
+
+}
+
+</script>
+
+</body>
+</html>

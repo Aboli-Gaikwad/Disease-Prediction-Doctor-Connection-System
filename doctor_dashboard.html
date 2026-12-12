@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+body{
+background:#f8fafc;
+font-family:'Inter',sans-serif;
+color:#334155;
+}
+
+.dashboard-header{
+background:white;
+padding:1.5rem 0;
+border-bottom:1px solid #e2e8f0;
+margin-bottom:2rem;
+}
+
+.card{
+border:none;
+border-radius:12px;
+background:white;
+box-shadow:0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+box-shadow:0 10px 15px rgba(0,0,0,0.1);
+}
+
+.notification-card{
+background:linear-gradient(90deg,#ef4444,#f87171);
+color:white;
+border-left:5px solid #b91c1c;
+}
+
+.table thead{
+background:#f1f5f9;
+}
+
+.table th{
+font-size:0.75rem;
+text-transform:uppercase;
+color:#64748b;
+}
+
+.patient-avatar{
+width:40px;
+height:40px;
+background:#e2e8f0;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-right:10px;
+}
+
+.btn{
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+<div class="container d-flex justify-content-between align-items-center">
+
+<h2 class="fw-bold m-0 d-flex align-items-center">
+<i data-lucide="activity" class="text-primary me-2"></i>
+Doctor Dashboard
+</h2>
+
+<a href="/logout" class="btn btn-outline-danger">
+<i data-lucide="log-out" style="width:18px"></i>
+Logout
+</a>
+
+</div>
+</header>
+
+<div class="container">
+
+{% if new_count > 0 %}
+<div class="card notification-card p-3 mb-4 d-flex align-items-center">
+<i data-lucide="bell-ring" class="me-3"></i>
+<h5 class="m-0">You have {{new_count}} new appointment requests!</h5>
+</div>
+{% endif %}
+
+<div class="row">
+
+<div class="col-lg-8">
+
+<div class="card p-4">
+
+<div class="d-flex justify-content-between mb-4">
+<h4 class="fw-bold">Patient Appointments</h4>
+<span class="text-muted small">Real-time updates</span>
+</div>
+
+{% if appointments %}
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead>
+<tr>
+<th>Patient</th>
+<th>Date</th>
+<th>Status</th>
+<th class="text-center">Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for a, patient in appointments %}
+
+<tr>
+
+<td>
+
+<div class="d-flex align-items-center">
+
+<div class="patient-avatar">
+<i data-lucide="user" style="width:20px"></i>
+</div>
+
+<div>
+<div class="fw-bold">{{patient.name}}</div>
+<small class="text-muted">{{patient.email}}</small>
+</div>
+
+</div>
+
+</td>
+
+<td>
+
+<i data-lucide="calendar" style="width:16px"></i>
+{{a.appointment_date}}
+
+</td>
+
+<td>
+
+{% if a.status == "Pending" or a.status == "Booked" %}
+<span class="badge bg-warning text-dark">Pending</span>
+
+{% elif a.status == "Approved" %}
+<span class="badge bg-primary">Approved</span>
+
+{% elif a.status == "Completed" %}
+<span class="badge bg-success">Completed</span>
+
+{% else %}
+<span class="badge bg-secondary">{{a.status}}</span>
+{% endif %}
+
+</td>
+
+<td>
+
+<div class="d-flex gap-2 justify-content-center">
+
+<!-- Chat -->
+<a href="/doctor_chat/{{patient.id}}" class="btn btn-light btn-sm border" title="Chat">
+<i data-lucide="message-square" class="text-warning" style="width:18px"></i>
+</a>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/91{{patient.mobile}}" 
+target="_blank"
+class="btn btn-success btn-sm">
+
+<i data-lucide="message-circle"></i>
+
+</a>
+{% if a.status == "Pending" or a.status == "Booked" %}
+<a href="/approve_appointment/{{a.id}}" class="btn btn-success btn-sm">
+Approve
+</a>
+{% endif %}
+
+{% if a.status == "Approved" %}
+<a href="/complete_appointment/{{a.id}}" class="btn btn-primary btn-sm">
+Complete
+</a>
+{% endif %}
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<div class="text-center py-5">
+
+<i data-lucide="calendar-x" style="width:48px"></i>
+
+<p class="text-muted">No patient appointments scheduled yet.</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card p-4">
+
+<h4 class="fw-bold mb-4">Recent Reports</h4>
+
+{% if reports %}
+
+<div class="list-group list-group-flush">
+
+{% for report, patient in reports %}
+
+<div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+
+<div class="d-flex align-items-center">
+
+<i data-lucide="file-text" class="text-primary me-3"></i>
+
+<div>
+<div class="fw-bold small">{{patient.name}}</div>
+<small class="text-muted">Medical Record</small>
+</div>
+
+</div>
+
+<a href="/{{report.file_path}}" target="_blank" class="btn btn-outline-primary btn-sm">
+View
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="text-center py-4">
+<p class="text-muted small">No reports uploaded yet.</p>
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+lucide.createIcons();
+</script>
+
+</body>
+</html>

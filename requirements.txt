@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+Flask-Bcrypt
+psycopg2-binary
+Pillow
+PyPDF2
+pytesseract
+google-genai
+razorpay
+Werkzeug

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Chat</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+}
+
+.container{
+width:60%;
+margin:auto;
+}
+
+.chat-box{
+background:white;
+padding:20px;
+height:400px;
+overflow-y:auto;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.message{
+margin:10px 0;
+padding:10px;
+border-radius:8px;
+}
+
+.patient{
+background:#d1ecf1;
+text-align:right;
+}
+
+.doctor{
+background:#f8d7da;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Chat with {{doctor.name}}</h2>
+
+<div class="chat-box">
+
+{% for msg in messages %}
+
+<div class="message {{msg.sender}}">
+{{msg.message}}
+</div>
+
+{% endfor %}
+
+</div>
+
+<br>
+
+<form action="/send_message" method="POST">
+
+<input type="hidden" name="doctor_id" value="{{doctor.id}}">
+
+<input type="text" name="message" placeholder="Type message..." style="width:80%;padding:10px">
+
+<button type="submit">Send</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

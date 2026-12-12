@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Doctor Chat</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f6f9;
+font-family:Arial;
+}
+
+.container-chat{
+width:60%;
+margin:auto;
+margin-top:40px;
+}
+
+.chat-box{
+background:white;
+height:450px;
+overflow-y:auto;
+padding:20px;
+border-radius:12px;
+box-shadow:0px 0px 15px rgba(0,0,0,0.1);
+}
+
+.message{
+padding:10px 15px;
+border-radius:15px;
+margin-bottom:10px;
+max-width:65%;
+}
+
+.patient{
+background:#cfe9ef;
+text-align:left;
+}
+
+.doctor{
+background:#e6c6c6;
+margin-left:auto;
+text-align:right;
+}
+
+.chat-input{
+margin-top:15px;
+display:flex;
+gap:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container-chat">
+
+<h3 class="text-center mb-3">
+Chat with Patient
+</h3>
+
+<div class="chat-box">
+
+{% if messages %}
+
+{% for m in messages %}
+
+<div class="message {% if m.sender == 'patient' %}patient{% else %}doctor{% endif %}">
+
+{{m.message}}
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p class="text-center text-muted">
+No messages yet. Start the conversation.
+</p>
+
+{% endif %}
+
+</div>
+
+<form method="POST" action="/doctor_reply">
+
+<input type="hidden" name="patient_id" value="{{patient_id}}">
+
+<div class="chat-input">
+
+<input type="text" name="message" class="form-control" placeholder="Type reply..." required>
+
+<button class="btn btn-primary">Send</button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>
